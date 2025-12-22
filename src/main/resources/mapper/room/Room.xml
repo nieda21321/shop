@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.test.oauth2client.mapper.RoomMapper">
+
+	<select id="selectAllRoom" resultType="com.test.oauth2client.dto.RoomDTO">
+		
+		SELECT
+			a.room_no,
+			a.room_name,
+			a.room_limit,
+			b.reservation_no,
+			b.reservation_option
+		FROM
+			room a 
+			LEFT OUTER JOIN reservation b
+			ON a.room_no = b.room_no
+			<if test="reservationDate != null and reservationDate != ''">
+            	AND b.reservation_date = #{reservationDate}
+        	</if>
+	        <if test="reservationOption != null and reservationOption != ''">
+	            AND b.reservation_option = #{reservationOption}
+	        </if>
+		ORDER BY a.room_no ASC
+
+	</select>
+	
+	<select id="selectOneRoom" parameterType="int" resultType="com.test.oauth2client.dto.ReservationDTO">
+
+		SELECT
+			a.room_no,
+			a.room_name,
+			a.room_limit,
+			b.reservation_no,
+			b.reservation_date,
+			b.reservation_option,
+			b.reservation_id,
+			b.reservation_count,
+			b.provider,
+			b.createdate,
+			b.updatedate
+		FROM
+			room a 
+			LEFT OUTER JOIN reservation b
+			ON a.room_no = b.room_no 
+		WHERE a.room_no = #{roomNo}
+		AND b.reservation_no IS NOT NULL
+		 
+	</select>
+	
+	<select id="selectRoomLimit" parameterType="int" resultType="int">
+	
+		SELECT
+			room_limit
+		FROM
+			room
+		WHERE room_no = #{roomNo}
+	
+	</select>
+
+</mapper>

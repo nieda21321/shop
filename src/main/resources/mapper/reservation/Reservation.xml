@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.test.oauth2client.mapper.ReservationMapper">
+	
+	
+	<insert id="insertReservation" parameterType="com.test.oauth2client.dto.ReservationDTO">
+	
+		INSERT INTO
+			reservation
+		(
+			room_no, 
+			reservation_date, 
+			reservation_option, 
+			reservation_id, 
+			reservation_count, 
+			provider, 
+			createdate
+		)
+		VALUES
+		(
+			#{roomNo},
+			#{reservationDate},
+			#{reservationOption},
+			#{reservationId},
+			#{reservationCount},
+			#{provider},
+			NOW()
+		)
+	
+	</insert>
+
+</mapper>
